@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jotah Graphics — Mods gráficos FiveM</title>
+<link rel="icon" href="mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vitrine de loja em promoção, direta e com vontade de comprar.
+   IDEA: a vitrine de mods: cada card é uma prateleira com galeria 16:9 e etiqueta de preço riscado.
+   PICTURE: as prints reais do Vieira em 16:9, grandes, em galeria e em tela cheia.
+   COLOUR and TYPE: azul bebê da logo como campo dominante, grafite e navy de apoio, vermelho só na etiqueta de desconto; Sora + Michroma.
+   LAYOUT: faixa de promoção, header com carrinho, vitrine que gira, abas, cards, otimização, como comprar, dúvidas, gaveta do carrinho. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef8fe,#06121f);--bg2:light-dark(#d9effb,#0b1d31);--card:light-dark(#fff,#0f243b);
+--ink:light-dark(#101820,#eaf6ff);--mute:light-dark(#4b5a68,#9fb8cc);--line:light-dark(#c6e2f2,#1d3a57);
+--baby:#9fd8f5;--sky:light-dark(#1f8fcf,#7fcdf3);--navy:#182f80;--on:#0b2033;--sale:#e0263b;--ok:#13a05b;--discord:#5865f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.promo{background:var(--sale);color:#fff;text-align:center;font:700 14px/1.3 Sora,sans-serif;padding:10px 16px}
+.promo b{background:#fff;color:var(--sale);padding:2px 8px;border-radius:6px;margin-left:6px;white-space:nowrap}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{height:36px;width:auto;display:block}
+nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--bg2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;font:700 16px Sora,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:focus-visible,nav a:focus-visible,.tab:focus-visible,.opt:focus-visible,.ic:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.bb{background:var(--baby);color:var(--on)}
+.buy{background:var(--navy);color:#fff}
+.dc{background:var(--discord);color:#fff}
+.gh{background:transparent;border:2px solid var(--line)}
+.btn svg{width:22px;height:22px;flex:none}
+.cartbtn{position:relative;min-height:44px;padding:10px 16px;font-size:15px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--sale);color:#fff;font:800 12px/22px Manrope,sans-serif;text-align:center}
+.badge:empty{display:none}
+.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.15)}}
+/* hero */
+.hero{background:linear-gradient(180deg,light-dark(#fff,#081a2d),light-dark(#bfe6fb,#0c2a47))}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.hero h1 span{color:var(--sale)}
+.lead{font-size:18px;color:var(--mute);margin:16px 0 24px;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.show{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -28px #0b4f7a;border:4px solid var(--card);background:#0b1d31}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.show img.on{opacity:1}
+.show .lab{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:end;gap:10px;pointer-events:none}
+.show .lab b{background:#000a;color:#fff;padding:8px 12px;border-radius:10px;font:700 15px Sora,sans-serif}
+.show .lab span{background:var(--sale);color:#fff;padding:8px 12px;border-radius:10px;font:800 15px Sora,sans-serif;white-space:nowrap}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+.thumbs button{flex:0 0 118px;border:3px solid transparent;border-radius:12px;padding:0;background:var(--card);cursor:pointer;overflow:hidden;text-align:left;opacity:.75;transition:opacity .2s,border-color .2s}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current=true]{border-color:var(--sky);opacity:1}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs span{display:block;font:700 12px/1.3 Manrope,sans-serif;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show .ic{width:52px;height:52px;font-size:28px}
+.show .see{position:absolute;top:14px;right:14px;background:#fffe;color:var(--navy);font:800 13px Sora,sans-serif;padding:7px 12px;border-radius:10px;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;max-width:520px}
+.stats div{border-radius:13px;padding:10px 14px;display:grid}
+.stats b{font:800 24px/1.1 Sora,sans-serif;white-space:nowrap}
+.stats span{font-size:13px;font-weight:700;color:var(--mute)}
+.stats .hi{background:var(--navy);color:#fff}
+.stats .hi b{color:var(--baby)}
+.stats .hi span{color:#d8e8f6}
+/* categorias */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.head p{color:var(--mute);max-width:52ch}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;position:sticky;top:57px;z-index:20;background:var(--bg)}
+.tab{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);font:400 13px Michroma,sans-serif;cursor:pointer}
+.tab small{font:700 12px Manrope,sans-serif;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--baby);border-color:var(--baby);color:var(--on)}
+.tab[aria-selected=true] small{color:var(--on)}
+.catinfo{background:var(--bg2);border-radius:18px;padding:16px 20px;margin:10px 0 22px}
+.catinfo h3{font-size:22px}.catinfo p{color:var(--mute);margin-top:4px}
+.combo{display:inline-block;margin-top:8px;background:#ffe7ea;color:#9d1324;font-weight:800;font-size:14px;padding:6px 12px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.gal{position:relative;aspect-ratio:16/9;background:#0b1d31}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;display:block}
+.ic{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fffe;color:var(--navy);font:800 22px/1 Sora,sans-serif;cursor:pointer;box-shadow:0 4px 12px #0005;display:grid;place-items:center}
+.ic.p{left:10px}.ic.n{right:10px}
+.cnt{position:absolute;bottom:10px;right:10px;background:#000a;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px;pointer-events:none}
+.off{position:absolute;top:10px;left:10px;background:var(--sale);color:#fff;font:800 14px Sora,sans-serif;padding:6px 10px;border-radius:10px;pointer-events:none}
+.zoom{position:absolute;bottom:10px;left:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;pointer-events:none}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.body li{display:flex;gap:8px}.body li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:700;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--sky);background:color-mix(in srgb,var(--baby) 35%,transparent)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:auto}
+.price s{color:var(--mute);font-size:16px;white-space:nowrap}
+.price b{font:800 30px Sora,sans-serif;white-space:nowrap}
+.price em{font-style:normal;font-weight:800;color:var(--ok);font-size:14px;white-space:nowrap}
+.ask{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:18px;padding:20px 22px;margin-top:18px}
+.ask p{color:#d8e8f6;margin-top:4px}
+.pay{display:grid;justify-items:center;gap:10px;margin:0 auto 26px}
+.pay span{font:700 14px Sora,sans-serif;color:var(--mute)}
+.pay ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pay li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:800}
+.uso{position:absolute;top:10px;right:10px;background:var(--baby);color:var(--on);font:800 13px Sora,sans-serif;padding:7px 12px;border-radius:10px;pointer-events:none;box-shadow:0 4px 12px #0004}
+.usot{margin:0;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px}
+.usot b{color:var(--baby)}
+.lang{display:flex;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:3px;gap:2px;flex:none}
+.lang button{display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 10px;border:0;border-radius:10px;background:transparent;cursor:pointer;font:800 14px Sora,sans-serif;color:var(--mute)}
+.lang button svg{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0002}
+.lang button[aria-pressed=true]{background:var(--baby);color:var(--on)}
+.lang button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+:root[lang=en] .pt-only,:root[lang=pt-BR] .en-only{display:none!important}
+.paybox{border:2px solid var(--sale);background:color-mix(in srgb,var(--sale) 7%,var(--card));border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:14px}
+.paybox>b{color:var(--sale);font:800 14px Sora,sans-serif}
+.paybox ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.paybox .opts .opt{min-height:40px;font-size:13px;padding:6px 10px}
+.tip{margin:0;background:color-mix(in srgb,var(--baby) 35%,transparent);border:1px solid var(--baby);border-radius:12px;padding:10px 12px;font-size:14px}
+.cnote{font-size:13px;color:#9d1324;font-weight:700}
+.body .btn{width:100%}
+/* otimização */
+.opt-sec{background:var(--navy);color:#eaf6ff}
+.ogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.opt-sec .lead{color:#c3dcef}
+.opt-sec h3{color:var(--baby);margin:26px 0 10px;font-size:18px}
+.chk{padding:0;margin:0;list-style:none;display:grid;gap:8px}
+.chk li{display:flex;gap:10px}.chk li::before{content:"✓";color:var(--baby);font-weight:800}
+.warn{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:14px 16px;margin-top:22px;font-size:15px;color:#d8e8f6}
+.warn b{color:#fff}
+.plans{display:grid;gap:16px;position:sticky;top:130px}
+.plan{background:#fff;color:#101820;border-radius:20px;padding:22px;display:grid;gap:10px}
+.plan.best{outline:4px solid var(--baby)}
+.plan .tg{justify-self:start;background:var(--baby);color:var(--on);font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px}
+.plan b{font:800 34px Sora,sans-serif}
+.plan p{color:#4b5a68;font-size:15px}
+/* passos, faq, final */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--baby);color:var(--on);font:400 16px Michroma,sans-serif;margin-bottom:14px}
+.step p{color:var(--mute);margin-top:6px}
+.faq{background:var(--bg2)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:10px}
+summary{cursor:pointer;padding:18px 20px;font:700 17px Sora,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--sky);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 18px;color:var(--mute);max-width:70ch}
+.final{text-align:center;background:linear-gradient(180deg,var(--bg2),light-dark(#9fd8f5,#123f66))}
+.final p{color:var(--mute);margin:14px auto 24px;max-width:50ch}
+.final .ctas{justify-content:center}
+footer{background:light-dark(#0b1726,#030a13);color:#c3dcef;padding:36px max(5vw,16px) 100px}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .logo{filter:brightness(0) invert(1);height:42px}
+footer nav a{color:#c3dcef}
+.copy{border-top:1px solid #ffffff1f;margin-top:22px;padding-top:16px;font-size:13px;color:#8aa3b8;text-align:center}
+:root[data-theme=dark] header .logo{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header .logo{filter:brightness(0) invert(1)}}
+/* carrinho flutuante, gaveta, modal, lightbox */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 12px 30px -8px #0008}
+.fab[hidden]{display:none}
+.scrim{position:fixed;inset:0;background:#0009;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:60;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--bg2);cursor:pointer;font-size:22px}
+.drawer{overflow-y:auto}.items{flex:1 0 auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.it img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.it h4{margin:0;font:700 15px Sora,sans-serif}
+.it small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:800}
+.qty .rm{margin-left:auto;width:auto;padding:0 10px;color:var(--sale);border:0;font-size:13px}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.df{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;gap:10px}
+.row s{color:var(--mute)}.row.t{font:800 22px Sora,sans-serif}
+.row.e{color:var(--ok);font-weight:800}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:16px;background:#000a}
+.modal.on{display:grid}
+.mbox{background:var(--card);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:22px;display:grid;gap:14px}
+.mbox ol{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--mute)}
+.mbox pre{background:var(--bg2);border-radius:12px;padding:14px;white-space:pre-wrap;font:14px/1.5 Manrope,sans-serif;margin:0;max-height:260px;overflow:auto}
+.ok{color:var(--ok);font-weight:800;min-height:1.5em}
+.lb{position:fixed;inset:0;z-index:80;background:#000e;display:none;place-items:center}
+.lb.on{display:grid}
+.lb img{max-width:96vw;max-height:84vh;border-radius:10px}
+.lb .ic{position:fixed}.lb .x{position:fixed;top:14px;right:14px;background:#fff2;color:#fff}
+.lb p{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;top:76px;max-width:calc(100% - 32px);transform:translate(-50%,-20px);background:var(--ok);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;z-index:90;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.hgrid,.ogrid{grid-template-columns:minmax(0,1fr)}nav.top{display:none}.hd .lang{margin-left:auto}.plans{position:static}}
+@media(max-width:600px){.lang button{padding:6px 7px}.lang button span{font-size:12px}.steps{grid-template-columns:minmax(0,1fr)}.logo{height:30px}.ctas .btn{flex:1 1 100%}.tabs{top:51px}.cartbtn span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Natal ===== */
+:root{--xred:#d7263d;--xgreen:#1f9a55;--gold:#f5c542}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:46;overflow:hidden}
+#trail svg{position:absolute;width:24px;height:29px;margin:-14px 0 0 -12px;animation:fly .7s ease-out forwards;filter:drop-shadow(0 3px 4px #0004)}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}20%{opacity:1;transform:translate(var(--dx),-14px) scale(1) rotate(calc(var(--r)*.3))}100%{opacity:0;transform:translate(calc(var(--dx)*2),40px) scale(.7) rotate(var(--r))}}
+.promo{background:repeating-linear-gradient(135deg,var(--xred) 0 26px,#c01f34 26px 52px)}
+.lights{position:absolute;left:0;right:0;bottom:-9px;height:18px;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:8px;height:13px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{50%{opacity:.35;box-shadow:none}}
+.xmas{position:relative;overflow:hidden;color:#fff;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(56px,7vw,90px);background:radial-gradient(ellipse at 20% 0%,#e8404f 0%,transparent 55%),linear-gradient(160deg,#b3162b 0%,#8e1023 55%,#5e0a18 100%)}
+.xmas::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-2px;height:46px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.96}
+.xgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,52px);align-items:center}
+.xphoto{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b1d31;box-shadow:0 0 0 4px var(--gold),0 30px 60px -20px #000a}
+.xphoto .track img{cursor:zoom-in}
+.xph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 30%,#1d4f7c,#0b1d31);color:#fff;gap:8px;align-content:center}
+.xph svg{width:110px;height:128px}
+.xph b{font:800 20px Sora,sans-serif}.xph span{color:#c3dcef;font-size:14px}
+.ribbon{position:absolute;z-index:3;top:16px;left:-36px;transform:rotate(-35deg);background:var(--gold);color:#5e0a18;font:800 13px Sora,sans-serif;padding:6px 44px;box-shadow:0 4px 10px #0004;pointer-events:none}
+.kick{display:inline-block;background:var(--gold);color:#5e0a18;font:800 13px Sora,sans-serif;padding:7px 14px;border-radius:999px;margin-bottom:12px}
+.xinfo h2{font-size:clamp(34px,4.6vw,54px);color:#fff}
+.xlead{color:#ffd9de;font-size:18px;margin:10px 0 16px}
+.xb{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-weight:700}
+.xb li{display:flex;gap:10px;align-items:flex-start}
+.xb li::before{content:"★";color:var(--gold);flex:none}
+.xprice{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px}
+.xprice s{color:#ffc2ca;font-size:18px}
+.xprice b{font:800 clamp(42px,5vw,56px)/1 Sora,sans-serif;color:#fff}
+.xprice .soon{font-size:clamp(32px,4vw,44px);color:var(--gold)}
+.xnote{color:#ffd9de;margin:-6px 0 18px}
+.xprice em{font-style:normal;background:var(--gold);color:#5e0a18;font:800 16px Sora,sans-serif;padding:6px 12px;border-radius:10px}
+.red{background:#fff;color:var(--xred);box-shadow:0 10px 24px -10px #000a;width:100%}
+@media(max-width:900px){.xgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2a19.6 19.6 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.8L21 8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></g></symbol>
+ <symbol id="i-santa" viewBox="0 0 40 48"><path d="M9 20 C10 6 26 2 33 12 L36 20Z" fill="#d7263d"/><circle cx="35" cy="11" r="3.6" fill="#fff"/><rect x="7" y="18" width="27" height="5.5" rx="2.7" fill="#fff"/><circle cx="20.5" cy="28" r="7.5" fill="#f6c7a8"/><circle cx="17.6" cy="27" r="1.1" fill="#222"/><circle cx="23.4" cy="27" r="1.1" fill="#222"/><path d="M11 30 C12 44 29 44 30 30 C27 35 14 35 11 30Z" fill="#fff"/><ellipse cx="20.5" cy="31" rx="2.2" ry="1.6" fill="#e88a7a"/><path d="M8 46 C9 38 32 38 33 46Z" fill="#d7263d"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 40 40"><rect x="5" y="15" width="30" height="21" rx="3" fill="#1f9a55"/><rect x="3" y="10" width="34" height="8" rx="2.5" fill="#24b463"/><rect x="17" y="10" width="6" height="26" fill="#f5c542"/><path d="M20 10 C14 2 7 6 12 10Z M20 10 C26 2 33 6 28 10Z" fill="#f5c542"/></symbol>
+ <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 3l5 11 12 1.4-9 8.2 2.6 11.9L20 29.6 9.4 35.5 12 23.6 3 15.4 15 14Z" fill="#f5c542"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 120 140"><path d="M60 8 92 54H76l26 36H82l28 36H10l28-36H18l26-36H28Z" fill="#1f9a55"/><rect x="52" y="126" width="16" height="14" fill="#7a4a24"/><path d="M60 0l4 9 10 1-7.5 6.6L69 27l-9-5.3L51 27l2.5-10.4L46 10l10-1Z" fill="#f5c542"/><g fill="#d7263d"><circle cx="48" cy="48" r="4"/><circle cx="74" cy="76" r="4"/><circle cx="40" cy="104" r="4"/><circle cx="86" cy="110" r="4"/></g><g fill="#f5c542"><circle cx="68" cy="44" r="3.5"/><circle cx="46" cy="80" r="3.5"/><circle cx="66" cy="108" r="3.5"/></g></symbol>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="trail" aria-hidden="true"></div>
+
+<div class="promo">PROMOÇÃO DE NATAL — SITE TODO EM PROMOÇÃO <b id="maxoff">até 73% OFF</b></div>
+
+<header>
+ <div class="hd">
+  <a href="#topo" aria-label="Jotah Store — início"><img class="logo" src="logo.png" alt="Jotah Store" width="560" height="192"></a>
+  <nav class="top" aria-label="Seções">
+   <a href="#graficos">Gráficos</a><a href="#ruas">Ruas</a><a href="#vegetacao">Vegetação</a><a href="#extras">Extras</a><a href="#otimizacao">Otimização</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#229e45"/><path d="M14 3 25 10 14 17 3 10Z" fill="#f8e509"/><circle cx="14" cy="10" r="4.2" fill="#2b49a3"/><path d="M10 9.3c2.6-.5 5.4-.1 7.8 1.2" stroke="#fff" stroke-width=".9" fill="none"/></svg><span>PT</span></button><button type="button" data-l="en" aria-pressed="false"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#fff"/><g fill="#b22234"><rect width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/><rect y="6.15" width="28" height="1.54"/><rect y="9.23" width="28" height="1.54"/><rect y="12.3" width="28" height="1.54"/><rect y="15.4" width="28" height="1.54"/><rect y="18.46" width="28" height="1.54"/></g><rect width="12" height="10.8" fill="#3c3b6e"/></svg><span>EN</span></button></div>
+  <button class="btn buy cartbtn js-open" type="button" aria-label="Abrir carrinho"><svg><use href="#i-cart"/></svg><span>Carrinho</span><i class="badge" id="badge"></i></button>
+ </div>
+<div class="lights" id="lights" aria-hidden="true"></div>
+</header>
+
+<main id="topo">
+<section class="xmas" id="natalino">
+ <div class="wrap xgrid">
+  <div class="xphoto" id="xphoto"></div>
+  <div class="xinfo">
+   <span class="kick">Lançamento de Natal</span>
+   <h2>Mod Gráfico Natalino</h2>
+   <p class="xlead">O gráfico completo para deixar sua cidade no clima de Natal.</p>
+   <ul class="xb"><li>Altera a vegetação completa da cidade</li><li>Postes decorados de Natal</li><li>Vários props natalinos espalhados pela cidade</li><li>O clima mais natalino possível</li><li>Mod otimizado para FiveM</li></ul>
+   <div class="xprice"><b class="soon">Valores em breve</b></div>
+   <p class="xnote">O mod está em desenvolvimento. Entre no Discord para ser avisado do lançamento.</p>
+   <a class="btn red js-dc" href="#"><svg><use href="#i-discord"/></svg>Quero ser avisado no Discord</a>
+  </div>
+ </div>
+</section>
+<section class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Mods gráficos para FiveM com <span>até 73% OFF</span></h1>
+   <p class="lead">Gráficos, ruas, vegetação e extras para deixar seu GTA RP muito mais bonito. Monte seu pacote no carrinho e finalize pelo ticket no Discord.</p>
+   <div class="ctas">
+    <a class="btn buy" href="#graficos">Ver mods em promoção</a>
+    <button class="btn gh js-open" type="button"><svg><use href="#i-cart"/></svg>Meu carrinho</button>
+   </div>
+   <div class="stats"><div><b>+30 mil</b><span>pessoas no Discord</span></div><div><b>+2.500</b><span>clientes</span></div><div class="hi"><b>+2.000</b><span>feedbacks</span></div></div>
+   <ul class="chips"><li>Mods otimizados</li><li>Ajuda na instalação</li></ul>
+  </div>
+  <div>
+   <div class="show" id="show" aria-label="Vitrine de mods"></div>
+   <div class="thumbs" id="dots" aria-label="Escolher foto da vitrine"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="categorias">
+ <div class="wrap">
+  <div class="head">
+   <h2>Escolha seus mods</h2>
+   <p>Arraste as fotos de cada mod ou clique para ver em tela cheia. Adicione quantos quiser ao carrinho.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="catinfo"><h3 id="ctitle"></h3><p id="cdesc"></p></div>
+  <div class="grid" id="grid" role="tabpanel"></div>
+ </div>
+</section>
+
+<section class="band opt-sec" id="otimizacao-info">
+ <div class="wrap ogrid">
+  <div>
+   <h2>Otimização de sistema: mais FPS, menos travamentos</h2>
+   <p class="lead">Deixa seu computador mais rápido, leve e estável, melhorando o desempenho nos jogos e no uso diário, sem comprometer o funcionamento do Windows.</p>
+   <h3>O que a otimização oferece</h3>
+   <ul class="chk">
+    <li>Melhor desempenho e estabilidade nos jogos</li>
+    <li>Redução de lags, stutters e input lag</li>
+    <li>Melhor aproveitamento do processador, RAM e GPU</li>
+    <li>Ajustes seguros e reversíveis no Windows</li>
+    <li>Sem alterações na BIOS ou desativação de serviços essenciais</li>
+   </ul>
+   <h3>Destaque para quem joga FiveM</h3>
+   <p>Nossa otimização não stopa o seu PC. Nada de ajustes agressivos que prejudiquem o Windows ou interrompam serviços essenciais.</p>
+   <h3>Segurança e compatibilidade</h3>
+   <p>Não instalamos No Night, No Props ou Citizens que deem vantagem injusta. O foco é o desempenho do sistema.</p>
+   <div class="warn"><b>Atenção:</b> no FiveM, o desempenho depende do seu PC e da otimização da cidade. Servidores com muitos scripts, veículos e jogadores podem travar mesmo em PCs fortes. A otimização melhora o seu PC, mas não corrige problemas internos dos servidores. Os ganhos variam conforme hardware, jogo, configurações e servidor.</div>
+  </div>
+  <div class="plans" id="plans"></div>
+ </div>
+</section>
+
+<section class="band" id="como-comprar">
+ <div class="wrap">
+  <h2>Como comprar</h2>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Monte seu carrinho</h3><p>Adicione gráfico, ruas, vegetação, extras e otimização. Tudo junto, no mesmo pedido.</p></div>
+   <div class="step"><b>2</b><h3>Finalize pelo Discord</h3><p>Ao finalizar, o pedido com os valores é copiado automaticamente e o Discord abre.</p></div>
+   <div class="step"><b>3</b><h3>Cole no ticket e pague</h3><p>Abra um ticket, cole o pedido (Ctrl+V) e faça o pagamento ali. Você recebe tudo com ajuda na instalação.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="duvidas">
+ <div class="wrap">
+  <h2>Dúvidas</h2>
+  <details><summary>Como funciona o carrinho?</summary><p>Você adiciona os mods aqui no site e clica em finalizar. O resumo do pedido, com o valor de cada produto e o total, é copiado para você colar no ticket do Discord.</p></details>
+  <details><summary>Quais as formas de pagamento?</summary><p>O pagamento é feito no ticket do Discord. Aceitamos Pix, cartão de crédito, PayPal e Wise.</p></details>
+  <details><summary>Vai pesar no meu FPS?</summary><p>Os mods são otimizados. Se o seu PC for mais fraco, avise no ticket que indicamos a melhor opção.</p></details>
+  <details><summary>Funciona em qualquer servidor?</summary><p>Depende das regras do servidor. Alguns bloqueiam mods gráficos; pergunte no ticket antes de comprar.</p></details>
+  <div class="ask"><div><h3>Ainda tem dúvida?</h3><p>Abra um ticket no nosso Discord e a gente te responde.</p></div><a class="btn dc js-dc" href="#"><svg><use href="#i-discord"/></svg>Tirar dúvidas no Discord</a></div>
+ </div>
+</section>
+
+<section class="band final">
+ <div class="wrap">
+  <h2>A promoção é por tempo limitado. Garanta o seu.</h2>
+  <p>Monte seu pacote agora e finalize pelo ticket no Discord.</p>
+  <div class="pay" aria-label="Métodos de pagamento"><span>Métodos de pagamento</span><ul><li class="pt-only">Pix</li><li class="pt-only">Cartão de crédito</li><li>PayPal</li><li>Wise</li></ul></div>
+  <div class="ctas"><a class="btn buy" href="#graficos">Montar meu pacote</a><button class="btn gh js-open" type="button"><svg><use href="#i-cart"/></svg>Ver carrinho</button></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <img class="logo" src="logo.png" alt="Jotah Store" width="560" height="192">
+   <nav aria-label="Rodapé"><a href="#graficos">Gráficos</a><a href="#ruas">Ruas</a><a href="#vegetacao">Vegetação</a><a href="#extras">Extras</a><a class="js-dc" href="#">Discord</a></nav>
+  </div>
+  <p class="copy">© JOTAH STORE — Todos os direitos reservados. A marca JOTAH, incluindo todo o conteúdo e elementos relacionados ao servidor, é de propriedade exclusiva.</p>
+ </div>
+</footer>
+
+<button class="btn buy fab js-open" type="button" id="fab" hidden><svg><use href="#i-cart"/></svg><span id="fabt"></span></button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+ <div class="dh"><h3>Seu carrinho</h3><button class="x js-close" type="button" aria-label="Fechar">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="df" id="foot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="mbox">
+  <div class="row"><h3 id="mt">Finalizar pelo Discord</h3><button class="x js-mclose" type="button" aria-label="Fechar">×</button></div>
+  <ol><li>Clique no botão abaixo: o pedido é copiado e o Discord abre.</li><li id="step2">Abra um ticket no canal de compras.</li><li>Cole o pedido (Ctrl+V ou segurar e colar) e envie.</li></ol>
+  <pre id="msg"></pre>
+  <p class="ok" id="okmsg" aria-live="polite"></p>
+  <a class="btn dc js-dc" id="go" href="#"><svg><use href="#i-discord"/></svg>Copiar pedido e abrir Discord</a>
+  <button class="btn gh" type="button" id="onlycopy">Só copiar o pedido</button>
+ </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto em tela cheia">
+ <img id="lbimg" alt="">
+ <button class="ic p" type="button" id="lbp" aria-label="Foto anterior">‹</button>
+ <button class="ic n" type="button" id="lbn" aria-label="Próxima foto">›</button>
+ <button class="x" type="button" id="lbx" aria-label="Fechar">×</button>
+ <p id="lbc"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ====== TROQUE AQUI pelo link do seu Discord (convite ou canal de ticket) ======
+const DISCORD_URL = "https://discord.gg/jotahstore";
+
+const IMGS = {"graficos/jotah-graphics-v1": ["02", "09", "01", "03", "04", "05", "06", "07", "08", "10"], "graficos/jotah-graphics-v2": ["01", "04", "02", "08", "09"], "graficos/jotah-pvp-v1": ["02", "01", "03", "04", "05", "06", "07"], "graficos/jotah-realista-v1": ["06", "07", "01", "02", "03", "04", "05"], "graficos/jotah-realista-v2": ["08", "02", "01", "03", "04", "05", "06", "07"], "ruas/roads-v1": ["02", "01", "03"], "ruas/roads-v2": ["03", "07", "01", "02", "04", "05", "06"], "ruas/roads-sp": ["09", "05", "01", "02", "03", "04", "06", "07", "08"], "vegetacao/vegetacao-realista": ["02", "01", "03", "04", "05", "06", "07"], "vegetacao/vegetacao-v2": ["03", "02", "04", "05", "06", "07", "08"], "vegetacao/vegetacao-v1": ["02", "01", "03", "04", "05", "06", "07", "08", "09"], "vegetacao/vegetacao-neon": ["01", "02", "03", "04", "05", "06", "07", "08", "09"], "extras/poste-v1": ["01", "02", "03", "04", "05", "06", "07"], "extras/poste-tematico": ["08", "01", "02", "03", "04", "05", "06", "07", "09"], "extras/torre-eiffel": ["05", "01", "03", "04"], "extras/particulas-tematicas": ["01", "04", "05", "06", "08"], "extras/arco-iris": ["04", "07", "01", "02", "03", "05", "06"]};
+const EN = {
+"PROMOÇÃO DE NATAL — SITE TODO EM PROMOÇÃO":"CHRISTMAS SALE — WHOLE STORE ON SALE","Lançamento de Natal":"Christmas release","Mod Gráfico Natalino":"Christmas Graphics Mod",
+"O gráfico completo para deixar sua cidade no clima de Natal.":"The complete graphics mod to bring Christmas to your city.",
+"Altera a vegetação completa da cidade":"Changes the vegetation across the whole city","Postes decorados de Natal":"Christmas-decorated lamp posts","Vários props natalinos espalhados pela cidade":"Lots of Christmas props spread around the city",
+"O clima mais natalino possível":"The most Christmassy vibe possible","Valores em breve":"Prices coming soon","O mod está em desenvolvimento. Entre no Discord para ser avisado do lançamento.":"The mod is still in development. Join our Discord to get notified at launch.","Quero ser avisado no Discord":"Notify me on Discord","Natal 2026":"Christmas 2026","Jotah Gráfico Natalino":"Jotah Christmas Graphics",
+"Fotos em breve":"Photos coming soon","As fotos do gráfico natalino chegam aqui.":"Photos of the Christmas graphics mod are coming here.",
+// textos fixos
+"SITE TODO EM PROMOÇÃO":"WHOLE STORE ON SALE","até 73% OFF":"up to 73% OFF",
+"Gráficos":"Graphics","Ruas":"Roads","Vegetação":"Vegetation","Extras":"Extras","Otimização":"Optimization","Carrinho":"Cart",
+"Mods gráficos para FiveM com":"FiveM graphics mods with",
+"Gráficos, ruas, vegetação e extras para deixar seu GTA RP muito mais bonito. Monte seu pacote no carrinho e finalize pelo ticket no Discord.":"Graphics, roads, vegetation and extras to make your GTA RP look way better. Build your bundle in the cart and check out through a Discord ticket.",
+"Ver mods em promoção":"See mods on sale","Meu carrinho":"My cart","+30 mil":"+30K","+2.000":"+2,000","+2.500":"+2,500","pessoas no Discord":"people on Discord","clientes":"customers","feedbacks":"reviews",
+"Mods otimizados":"Optimized mods","Ajuda na instalação":"Installation help",
+"Escolha seus mods":"Choose your mods","Arraste as fotos de cada mod ou clique para ver em tela cheia. Adicione quantos quiser ao carrinho.":"Swipe through each mod's photos or click to see them full screen. Add as many as you want to your cart.",
+"Mods gráficos":"Graphics mods",
+"Otimização de sistema: mais FPS, menos travamentos":"System optimization: more FPS, less stuttering",
+"Deixa seu computador mais rápido, leve e estável, melhorando o desempenho nos jogos e no uso diário, sem comprometer o funcionamento do Windows.":"Makes your PC faster, lighter and more stable, improving performance in games and everyday use without breaking Windows.",
+"O que a otimização oferece":"What the optimization delivers",
+"Melhor desempenho e estabilidade nos jogos":"Better performance and stability in games","Redução de lags, stutters e input lag":"Less lag, stutter and input lag",
+"Melhor aproveitamento do processador, RAM e GPU":"Better use of your CPU, RAM and GPU","Ajustes seguros e reversíveis no Windows":"Safe, reversible Windows tweaks",
+"Sem alterações na BIOS ou desativação de serviços essenciais":"No BIOS changes and no essential services disabled",
+"Destaque para quem joga FiveM":"Built for FiveM players",
+"Nossa otimização não stopa o seu PC. Nada de ajustes agressivos que prejudiquem o Windows ou interrompam serviços essenciais.":"Our optimization won't break your PC. No aggressive tweaks that harm Windows or stop essential services.",
+"Segurança e compatibilidade":"Safety and compatibility",
+"Não instalamos No Night, No Props ou Citizens que deem vantagem injusta. O foco é o desempenho do sistema.":"We don't install No Night, No Props or Citizens files that give an unfair advantage. The focus is system performance.",
+"Atenção:":"Note:",
+"no FiveM, o desempenho depende do seu PC e da otimização da cidade. Servidores com muitos scripts, veículos e jogadores podem travar mesmo em PCs fortes. A otimização melhora o seu PC, mas não corrige problemas internos dos servidores. Os ganhos variam conforme hardware, jogo, configurações e servidor.":"in FiveM, performance depends on both your PC and how well the server is optimized. Servers with many scripts, vehicles and players can stutter even on strong PCs. The optimization improves your PC but can't fix a server's internal problems. Gains vary with hardware, game, settings and server.",
+"Como comprar":"How to buy","Monte seu carrinho":"Build your cart",
+"Adicione gráfico, ruas, vegetação, extras e otimização. Tudo junto, no mesmo pedido.":"Add graphics, roads, vegetation, extras and optimization, all in the same order.",
+"Finalize pelo Discord":"Check out on Discord","Ao finalizar, o pedido com os valores é copiado automaticamente e o Discord abre.":"When you check out, your order with all prices is copied automatically and Discord opens.",
+"Cole no ticket e pague":"Paste it in a ticket and pay","Abra um ticket, cole o pedido (Ctrl+V) e faça o pagamento ali. Você recebe tudo com ajuda na instalação.":"Open a ticket, paste your order (Ctrl+V) and pay there. You get everything with installation help.",
+"Dúvidas":"FAQ","Como funciona o carrinho?":"How does the cart work?",
+"Você adiciona os mods aqui no site e clica em finalizar. O resumo do pedido, com o valor de cada produto e o total, é copiado para você colar no ticket do Discord.":"You add mods here and click check out. Your order summary, with each product's price and the total, is copied so you can paste it in a Discord ticket.",
+"Quais as formas de pagamento?":"How can I pay?",
+"O pagamento é feito no ticket do Discord. Aceitamos Pix, cartão de crédito, PayPal e Wise.":"Payment is made in the Discord ticket. International customers pay via PayPal or Wise, with a 35% surcharge that covers exchange and transfer fees.",
+"Vai pesar no meu FPS?":"Will it hurt my FPS?","Os mods são otimizados. Se o seu PC for mais fraco, avise no ticket que indicamos a melhor opção.":"The mods are optimized. If your PC is on the weaker side, tell us in the ticket and we'll suggest the best option.",
+"Funciona em qualquer servidor?":"Does it work on any server?","Depende das regras do servidor. Alguns bloqueiam mods gráficos; pergunte no ticket antes de comprar.":"It depends on the server's rules. Some servers block graphics mods; ask in a ticket before buying.",
+"Ainda tem dúvida?":"Still have questions?","Abra um ticket no nosso Discord e a gente te responde.":"Open a ticket on our Discord and we'll answer you.","Tirar dúvidas no Discord":"Ask on Discord",
+"A promoção é por tempo limitado. Garanta o seu.":"The sale is for a limited time. Get yours.","Monte seu pacote agora e finalize pelo ticket no Discord.":"Build your bundle now and check out through a Discord ticket.",
+"Métodos de pagamento":"Payment methods","Cartão de crédito":"Credit card","Montar meu pacote":"Build my bundle","Ver carrinho":"View cart",
+"© JOTAH STORE — Todos os direitos reservados. A marca JOTAH, incluindo todo o conteúdo e elementos relacionados ao servidor, é de propriedade exclusiva.":"© JOTAH STORE — All rights reserved. The JOTAH brand, including all content and server-related elements, is exclusive property.",
+"Seu carrinho":"Your cart","Finalizar pelo Discord":"Check out on Discord",
+"Clique no botão abaixo: o pedido é copiado e o Discord abre.":"Click the button below: your order is copied and Discord opens.",
+"Cole o pedido (Ctrl+V ou segurar e colar) e envie.":"Paste the order (Ctrl+V, or long-press and paste) and send it.",
+"Copiar pedido e abrir Discord":"Copy order and open Discord","Só copiar o pedido":"Just copy the order",
+"Jotah Store — início":"Jotah Store — home","Seções":"Sections","Abrir carrinho":"Open cart","Rodapé":"Footer","Fechar":"Close","Foto em tela cheia":"Full screen photo","Foto anterior":"Previous photo","Próxima foto":"Next photo",
+"Clique para ver o mod":"Click to see the mod","Toque para ampliar":"Tap to enlarge","Opções":"Options","Escolher foto da vitrine":"Choose showcase photo","Vitrine de mods":"Mod showcase",
+"Remover":"Remove","Diminuir":"Decrease","Aumentar":"Increase","Valor original":"Original price","Você economiza":"You save","Total":"Total",
+"Finalizar compra pelo Discord":"Check out on Discord","Continuar comprando":"Keep shopping",
+"Melhor custo-benefício":"Best value","Pague uma vez e use para sempre.":"Pay once, use it forever.","Validade do painel: 30 dias.":"Panel valid for 30 days.",
+"Forma de pagamento":"Payment method","PayPal ou Wise":"PayPal or Wise","Importante":"Important",
+// categorias
+"Gráficos completos que mudam cor, luz, sombra e clima do seu FiveM.":"Full graphics mods that change your FiveM's colors, lighting, shadows and weather.",
+"Asfalto, calçadas e placas brasileiras em toda a cidade.":"New asphalt, sidewalks and Brazilian-style signs across the whole city.",
+"Árvores, flores e cores para deixar o mapa vivo.":"Trees, flowers and colors that bring the map to life.",
+"Postes, torre, partículas e arco-íris para deixar sua cidade única.":"Lamp posts, a tower, particles and rainbows to make your city unique.",
+"Otimização de sistema para tirar lag, stutter e input lag. Painel mensal ou lifetime.":"System optimization to remove lag, stutter and input lag. Monthly or lifetime panel.",
+// produtos
+"Jotah Realista V1":"Jotah Realistic V1","Jotah Realista V2":"Jotah Realistic V2",
+"Jotah Vegetação Realista":"Jotah Realistic Vegetation","Jotah Vegetação V1":"Jotah Vegetation V1","Jotah Vegetação V2":"Jotah Vegetation V2","Jotah Vegetação Neon":"Jotah Neon Vegetation",
+"Jotah Poste V1":"Jotah Lamp Post V1","Jotah Poste Temático":"Jotah Themed Lamp Post","Poste Hello Kitty":"Hello Kitty Post","Poste Kuromi":"Kuromi Post","Poste Stitch":"Stitch Post",
+"Jotah Torre Eiffel":"Jotah Eiffel Tower","Jotah Partículas Personalizadas":"Jotah Custom Particles","Jotah Arco-íris":"Jotah Rainbow","Otimização de Sistema":"System Optimization",
+"1 cor":"1 color","5 cores":"5 colors","Completo 13 cores":"Full pack, 13 colors","Completo 28 cores":"Full pack, 28 colors",
+"1 modelo":"1 model","2 modelos":"2 models","3 modelos":"3 models","Completo 15 modelos":"Full pack, 15 models","Mensal 30 dias":"Monthly, 30 days","Lifetime":"Lifetime",
+"11 colorações exclusivas":"11 exclusive color schemes","13 combinações de cores":"13 color combinations","2 arco-íris personalizados na cidade":"2 custom rainbows in the city",
+"28 modelos de cores diferentes":"28 different color models","6 modelos de flores personalizadas":"6 custom flower models","6 variações de cores exclusivas":"6 exclusive color variations","7 cores disponíveis":"7 colors available",
+"Ajustes seguros e reversíveis":"Safe, reversible tweaks","Asfalto e placas brasileiras":"Brazilian asphalt and signs","Asfalto modificado":"Modified asphalt",
+"Borboletas animadas espalhadas pelo mapa":"Animated butterflies across the map","Calçadas remodeladas":"Remodeled sidewalks","Cores e iluminação remodeladas":"Reworked colors and lighting",
+"Cores e sombras calibradas":"Calibrated colors and shadows","Cores naturais de dia e de noite":"Natural colors day and night","Design único e criativo":"Unique, creative design",
+"Destaque para sua cidade":"Makes your city stand out","Escala das partículas bem configurada":"Carefully tuned particle scale","Escritas brasileiras no asfalto":"Brazilian road markings on the asphalt",
+"Estrutura rica em detalhes":"Highly detailed structure","Evolução do V1 com mais profundidade":"An evolution of V1 with more depth","Excelente desempenho":"Excellent performance",
+"Flores com sombras aprimoradas":"Flowers with improved shadows","Flores distribuídas por toda a cidade":"Flowers spread across the whole city","Folhagens completamente renovadas":"Completely renewed foliage",
+"Grama natural em diversas regiões":"Natural grass in many areas","Ideal para RP, lives e vídeos":"Ideal for RP, streams and videos","Ideal para fotos e eventos":"Ideal for photos and events",
+"Ideal para pontos turísticos":"Ideal for landmarks","Ideal para áreas especiais":"Ideal for special areas","Iluminação neon intensa e realista":"Intense, realistic neon lighting",
+"Iluminação personalizada":"Custom lighting","Iluminação vibrante e realista":"Vibrant, realistic lighting","Instalação leve":"Lightweight install","Instalação rápida":"Quick install","Instalação rápida e simples":"Quick and simple install",
+"Leve no FPS":"Light on FPS","Mais FPS e menos travamentos":"More FPS, less stuttering","Mais visibilidade nas trocas":"Better visibility in fights","Mapa mais vivo e chamativo":"A livelier, eye-catching map",
+"Meios-fios decorados com flores":"Curbs decorated with flowers","Melhor uso de CPU, RAM e GPU":"Better use of CPU, RAM and GPU","Mod otimizado":"Optimized mod","Mod otimizado para FiveM":"Optimized for FiveM",
+"Não stopa o seu PC no FiveM":"Won't break your PC in FiveM","Partículas por todo o mapa":"Particles across the whole map","Placas e sinalizações em neon":"Neon signs and road markings",
+"Posicionamento estratégico para mais imersão":"Strategic placement for more immersion","Poste temático exclusivo: Hello Kitty, Kuromi ou Stitch":"Exclusive themed post: Hello Kitty, Kuromi or Stitch",
+"Postes neon personalizados":"Custom neon lamp posts","Realismo ainda mais apurado":"Even more refined realism","Redução de lag, stutter e input lag":"Less lag, stutter and input lag",
+"Reflexos aprimorados":"Improved reflections","Reflexos de chuva marcantes":"Striking rain reflections","Sandy Shores revitalizada":"Revitalized Sandy Shores","Sombras aprimoradas":"Improved shadows",
+"Spawn balanceado para mais imersão":"Balanced spawn for more immersion","Texturas ajustadas para máxima qualidade":"Textures tuned for maximum quality","Texturas leves e detalhadas":"Light, detailed textures",
+"Texturas otimizadas e detalhadas":"Optimized, detailed textures","Toda a cidade modificada":"The whole city modified","Torre Eiffel personalizada":"Custom Eiffel Tower","Totalmente otimizado":"Fully optimized",
+"Totalmente otimizado, sem impacto perceptível no FPS":"Fully optimized, no noticeable FPS impact","Vegetação mais densa e realista":"Denser, more realistic vegetation","Vegetação neon por toda a cidade":"Neon vegetation across the city",
+"Vegetação personalizada":"Custom vegetation","Visual de cidade mais vivo":"A livelier-looking city","Visual diferenciado":"A distinctive look","Visual exclusivo":"Exclusive look",
+"Visual inspirado em São Paulo":"Look inspired by São Paulo","Visual limpo e claro para PvP":"Clean, clear look for PvP","Visual mais vivo e imersivo":"A livelier, more immersive look",
+"Visual moderno e cinematográfico":"Modern, cinematic look","Visual moderno e diferenciado":"Modern, distinctive look","Visual noturno diferenciado":"A distinctive night look","Visual realista de cinema":"Cinematic realistic look",
+"Visual realista e de alta qualidade":"Realistic, high-quality look","Visual urbano exclusivo":"Exclusive urban look","Visual urbano renovado":"Renewed urban look","Visual único e marcante":"Unique, striking look",
+"Árvores branco e rosa":"White and pink trees","Árvores totalmente remodeladas":"Fully remodeled trees"
+};
+
+let LANG;try{LANG=localStorage.getItem("jotah-lang")}catch(e){}
+if(LANG!=="pt"&&LANG!=="en")LANG=(navigator.language||"pt").toLowerCase().startsWith("pt")?"pt":"en";
+const T=s=>LANG==="en"&&EN[s]!=null?EN[s]:s;
+const L=(pt,en)=>LANG==="en"?en:pt;
+const ORIG=new WeakMap();
+function tr(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(n.parentElement&&n.parentElement.closest("script,style"))continue;let o=ORIG.get(n);if(o===undefined){o=n.nodeValue;ORIG.set(n,o)}const k=o.trim();if(k&&EN[k]!=null)n.nodeValue=LANG==="en"?o.replace(k,EN[k]):o}
+ root.querySelectorAll("[aria-label]").forEach(el=>{if(el.dataset.al==null)el.dataset.al=el.getAttribute("aria-label");el.setAttribute("aria-label",T(el.dataset.al))});
+}
+let pay="pix";
+
+const CATS = [
+ {id:"graficos",nome:"Mods gráficos",desc:"Gráficos completos que mudam cor, luz, sombra e clima do seu FiveM."},
+ {id:"ruas",nome:"Ruas",desc:"Asfalto, calçadas e placas brasileiras em toda a cidade.",combo:true},
+ {id:"vegetacao",nome:"Vegetação",desc:"Árvores, flores e cores para deixar o mapa vivo."},
+ {id:"extras",nome:"Extras",desc:"Postes, torre, partículas e arco-íris para deixar sua cidade única.",combo:true},
+ {id:"otimizacao",nome:"Otimização",desc:"Otimização de sistema para tirar lag, stutter e input lag. Painel mensal ou lifetime."}
+];
+const COMBO_TXT = "Oferta combo: preço promocional levando qualquer mod gráfico";
+
+const ND="natal/grafico-natalino";
+const P = [
+ {id:"gv1",cat:"graficos",n:"Jotah Graphics V1",uso:"Fotos e vídeos",usoT:"Mod feito para <b>tirar fotos no FiveM e gravar vídeos de personagem</b>.",usoE:"Made for <b>taking photos in FiveM and recording character videos</b>.",d:"graficos/jotah-graphics-v1",v:[{l:"",de:120,por:90}],b:["Cores e iluminação remodeladas","Visual de cidade mais vivo","Mod otimizado para FiveM"]},
+ {id:"gv2",cat:"graficos",n:"Jotah Graphics V2",uso:"Fotos e vídeos",usoT:"Mod feito para <b>tirar fotos no FiveM e gravar vídeos de personagem</b>.",usoE:"Made for <b>taking photos in FiveM and recording character videos</b>.",d:"graficos/jotah-graphics-v2",v:[{l:"",de:130,por:100}],b:["Evolução do V1 com mais profundidade","Cores e sombras calibradas","Mod otimizado para FiveM"]},
+ {id:"rv1",cat:"graficos",n:"Jotah Realista V1",uso:"RP, lives e conteúdo",usoT:"Mod voltado para <b>RP, lives e gravação de conteúdo</b>.",usoE:"Built for <b>RP, live streams and content recording</b>.",d:"graficos/jotah-realista-v1",v:[{l:"",de:90,por:60}],b:["Visual realista de cinema","Reflexos de chuva marcantes","Mod otimizado para FiveM"]},
+ {id:"pvp",cat:"graficos",n:"Jotah PVP V1",d:"graficos/jotah-pvp-v1",v:[{l:"",de:90,por:70}],b:["Visual limpo e claro para PvP","Mais visibilidade nas trocas","Leve no FPS"]},
+ {id:"road1",cat:"ruas",n:"Jotah Roads V1",d:"ruas/roads-v1",combo:1,v:[{l:"",de:100,por:70}],b:["Asfalto modificado","Calçadas remodeladas","Toda a cidade modificada","Escritas brasileiras no asfalto","Visual urbano renovado","Mod otimizado"]},
+ {id:"road2",cat:"ruas",n:"Jotah Roads V2",d:"ruas/roads-v2",combo:1,v:[{l:"",de:110,por:80}],b:["Asfalto modificado","Calçadas remodeladas","Toda a cidade modificada","Asfalto e placas brasileiras","Placas e sinalizações em neon","Visual urbano exclusivo","Mod otimizado"]},
+ {id:"roadsp",cat:"ruas",n:"Jotah Roads SP",d:"ruas/roads-sp",combo:1,v:[{l:"",de:110,por:80}],b:["Asfalto modificado","Calçadas remodeladas","Toda a cidade modificada","Asfalto e placas brasileiras","Visual inspirado em São Paulo","Mod otimizado"]},
+ {id:"vegr",cat:"vegetacao",n:"Jotah Vegetação Realista",d:"vegetacao/vegetacao-realista",v:[{l:"",de:150,por:100}],b:["Árvores totalmente remodeladas","Vegetação mais densa e realista","Flores distribuídas por toda a cidade","Grama natural em diversas regiões","Folhagens completamente renovadas","Sandy Shores revitalizada","Visual mais vivo e imersivo"]},
+ {id:"veg2",cat:"vegetacao",n:"Jotah Vegetação V2",d:"vegetacao/vegetacao-v2",v:[{l:"",de:150,por:100}],b:["11 colorações exclusivas","6 modelos de flores personalizadas","Árvores branco e rosa","Flores com sombras aprimoradas","Borboletas animadas espalhadas pelo mapa","Meios-fios decorados com flores","Visual moderno e diferenciado","Texturas otimizadas e detalhadas"]},
+ {id:"veg1",cat:"vegetacao",n:"Jotah Vegetação V1",d:"vegetacao/vegetacao-v1",v:[{l:"1 cor",de:25,por:15},{l:"5 cores",de:75,por:50},{l:"Completo 13 cores",de:165,por:100}],b:["Texturas leves e detalhadas","Sombras aprimoradas","Vegetação personalizada","13 combinações de cores","Visual exclusivo","Excelente desempenho"]},
+ {id:"vegn",cat:"vegetacao",n:"Jotah Vegetação Neon",d:"vegetacao/vegetacao-neon",v:[{l:"1 cor",de:35,por:25},{l:"5 cores",de:125,por:100},{l:"Completo 28 cores",de:700,por:280}],b:["Vegetação neon por toda a cidade","28 modelos de cores diferentes","Iluminação neon intensa e realista","Texturas leves e detalhadas","Visual moderno e cinematográfico","Mapa mais vivo e chamativo","Totalmente otimizado"]},
+ {id:"poste1",cat:"extras",n:"Jotah Poste V1",d:"extras/poste-v1",combo:1,v:[{l:"",de:70,por:50}],b:["Postes neon personalizados","7 cores disponíveis","Iluminação vibrante e realista","Reflexos aprimorados","Ideal para fotos e eventos","Visual noturno diferenciado","Instalação rápida"]},
+ {id:"postet",cat:"extras",n:"Jotah Poste Temático",d:"extras/poste-tematico",combo:1,each:1,v:[{l:"Poste Hello Kitty",de:70,por:50,im:["08","07"]},{l:"Poste Kuromi",de:70,por:50,im:["04","03","05","06"]},{l:"Poste Stitch",de:70,por:50,im:["09","01","02"]}],b:["Poste temático exclusivo: Hello Kitty, Kuromi ou Stitch","Iluminação personalizada","Design único e criativo","Ideal para áreas especiais","Visual diferenciado","Instalação leve"]},
+ {id:"torre",cat:"extras",n:"Jotah Torre Eiffel",d:"extras/torre-eiffel",combo:1,v:[{l:"",de:70,por:50}],b:["Torre Eiffel personalizada","Estrutura rica em detalhes","Visual único e marcante","Ideal para pontos turísticos","Destaque para sua cidade","Instalação rápida e simples"]},
+ {id:"part",cat:"extras",n:"Jotah Partículas Personalizadas",d:"extras/particulas-tematicas",v:[{l:"1 modelo",de:100,por:60},{l:"2 modelos",de:200,por:100},{l:"3 modelos",de:300,por:150},{l:"Completo 15 modelos",de:1300,por:350}],b:["6 variações de cores exclusivas","Partículas por todo o mapa","Texturas ajustadas para máxima qualidade","Escala das partículas bem configurada","Spawn balanceado para mais imersão"]},
+ {id:"arco",cat:"extras",n:"Jotah Arco-íris",d:"extras/arco-iris",v:[{l:"",de:70,por:50}],b:["2 arco-íris personalizados na cidade","Visual realista e de alta qualidade","Totalmente otimizado, sem impacto perceptível no FPS","Posicionamento estratégico para mais imersão","Ideal para RP, lives e vídeos","Instalação rápida e simples"]},
+ {id:"otm",cat:"otimizacao",n:"Otimização de Sistema",v:[{l:"Mensal 30 dias",de:150,por:90},{l:"Lifetime",de:650,por:400}],b:["Mais FPS e menos travamentos","Redução de lag, stutter e input lag","Melhor uso de CPU, RAM e GPU","Ajustes seguros e reversíveis","Não stopa o seu PC no FiveM"]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct=v=>v.de>v.por?Math.round((1-v.por/v.de)*100):0;
+const src=(d,f,s)=>`img/${d}/${f}-${s}.webp`;
+const imgsOf=(p,i)=>{if(!p.d)return[];const v=p.v[i??sel[p.id]];return v&&v.im?v.im:IMGS[p.d]};
+const sel={};P.forEach(p=>sel[p.id]=p.v.length>1&&!["otm","postet"].includes(p.id)?p.v.length-1:0);
+
+let maxOff=0;P.forEach(p=>p.v.forEach(v=>maxOff=Math.max(maxOff,pct(v))));
+$("#maxoff").textContent=`até ${maxOff}% OFF`;
+
+// vitrine
+const SHOW=["gv2","veg2","rv1","torre","vegn","arco","roadsp"].map(id=>P.find(p=>p.id===id));
+const show=$("#show"),dots=$("#dots");let si=0,st;
+show.innerHTML=SHOW.map((p,i)=>`<img src="${src(p.d,IMGS[p.d][0],"l")}" alt="${esc(p.n)}" class="${i?"":"on"}" ${i?'loading="lazy"':""}>`).join("")+`<button class="ic p" type="button" id="shp" aria-label="Foto anterior">‹</button><button class="ic n" type="button" id="shn" aria-label="Próxima foto">›</button><div class="lab"><b id="sn"></b></div><span class="see">Clique para ver o mod</span>`;
+dots.innerHTML=SHOW.map((p,i)=>`<button type="button" aria-label="Ver ${esc(p.n)}"><img src="${src(p.d,IMGS[p.d][0],"s")}" alt="" loading="lazy"><span>${esc(p.n)}</span></button>`).join("");
+function goShow(i){si=(i+SHOW.length)%SHOW.length;[...show.querySelectorAll("img")].forEach((im,k)=>im.classList.toggle("on",k===si));[...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===si));{const c=dots.children[si];dots.scrollTo({left:c.offsetLeft-dots.clientWidth/2+c.clientWidth/2,behavior:"smooth"})}$("#sn").textContent=T(SHOW[si].n)}
+dots.addEventListener("click",e=>{const b=e.target.closest("button");const i=[...dots.children].indexOf(b);if(i>=0){goShow(i);clearInterval(st)}});
+show.addEventListener("click",e=>{const a=e.target.closest(".ic");if(a){e.stopPropagation();clearInterval(st);goShow(si+(a.id==="shn"?1:-1));return}const p=SHOW[si];show_cat(p.cat,true);document.getElementById("categorias").scrollIntoView()});
+show.style.cursor="pointer";
+goShow(0);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)st=setInterval(()=>goShow(si+1),4000);
+
+// abas e cards
+const tabs=$("#tabs"),grid=$("#grid");
+tabs.innerHTML=CATS.map(c=>`<button class="tab" role="tab" id="tab-${c.id}" data-id="${c.id}" aria-selected="false">${esc(c.nome)} <small>${P.filter(p=>p.cat===c.id).length}</small></button>`).join("");
+function card(p){
+ const v=p.v[sel[p.id]],im=imgsOf(p),off=pct(v);
+ const gal=im.length?`<div class="gal">${off?`<span class="off">-${off}%</span>`:""}<div class="track" data-id="${p.id}">${im.map((f,i)=>`<img src="${src(p.d,f,"s")}" alt="${esc(p.n)} — foto ${i+1}" loading="lazy" data-i="${i}" width="800" height="450">`).join("")}</div>${im.length>1?`<button class="ic p" type="button" aria-label="Foto anterior">‹</button><button class="ic n" type="button" aria-label="Próxima foto">›</button>`:""}<span class="cnt">1/${im.length}</span><span class="zoom">Toque para ampliar</span></div>`:"";
+ const opts=p.v.length>1?`<div class="opts" role="group" aria-label="Opções">${p.v.map((o,i)=>`<button class="opt" type="button" data-p="${p.id}" data-i="${i}" aria-pressed="${i===sel[p.id]}">${esc(o.l)}</button>`).join("")}</div>`:"";
+ return `<article class="card" id="card-${p.id}">${gal}<div class="body"><h3>${esc(p.n)}</h3>${p.usoT?`<p class="usot">${L(p.usoT,p.usoE)}</p>`:""}<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${opts}
+ <div class="price">${v.de>v.por?`<s>${L("De","Was")} ${brl(v.de)}</s>`:""}<b>${brl(v.por)}</b>${off?`<em>${L("Economize","Save")} ${brl(v.de-v.por)}</em>`:""}</div>
+
+ <button class="btn buy js-add" type="button" data-p="${p.id}"><svg><use href="#i-cart"/></svg>${L("Adquirir — adicionar ao carrinho","Buy — add to cart")}</button></div></article>`;
+}
+function show_cat(id,push){
+ const c=CATS.find(x=>x.id===id)||CATS[0];
+ for(const t of tabs.children)t.setAttribute("aria-selected",t.dataset.id===c.id);
+ $("#ctitle").textContent=c.nome;$("#cdesc").textContent=c.desc;
+ grid.setAttribute("aria-labelledby","tab-"+c.id);
+ grid.innerHTML=P.filter(p=>p.cat===c.id).map(card).join("");tr(grid);tr(tabs);tr($(".catinfo"));
+ if(push&&location.hash!=="#"+c.id)history.replaceState(null,"","#"+c.id);
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show_cat(b.dataset.id,true)});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const l=[...tabs.children],i=l.findIndex(t=>t.getAttribute("aria-selected")==="true"),n=l[(i+(e.key==="ArrowRight"?1:-1)+l.length)%l.length];n.focus();show_cat(n.dataset.id,true)});
+grid.addEventListener("click",e=>{
+ const o=e.target.closest(".opt");
+ if(o){sel[o.dataset.p]=+o.dataset.i;const p=P.find(x=>x.id===o.dataset.p),el=document.getElementById("card-"+p.id),tr=el.querySelector(".track"),sl=tr?tr.scrollLeft:0;el.outerHTML=card(p);tr(document.getElementById("card-"+p.id));const ntr=document.querySelector(`#card-${p.id} .track`);if(ntr&&!p.v.some(v=>v.im))ntr.scrollLeft=sl;return}
+ const nb=e.target.closest(".ic");
+ if(nb){const tr=nb.parentElement.querySelector(".track"),w=tr.clientWidth,n=tr.children.length,i=Math.round(tr.scrollLeft/w);let k=i+(nb.classList.contains("n")?1:-1);k=(k+n)%n;tr.scrollTo({left:k*w,behavior:"smooth"});return}
+ const im=e.target.closest(".track img");
+ if(im){openLb(im.parentElement.dataset.id,+im.dataset.i);return}
+ const a=e.target.closest(".js-add");if(a)add(a.dataset.p,sel[a.dataset.p]);
+});
+grid.addEventListener("scroll",e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains("track"))return;const i=Math.round(tr.scrollLeft/tr.clientWidth)+1;tr.parentElement.querySelector(".cnt").textContent=`${i}/${tr.children.length}`},true);
+const fromHash=()=>{const h=location.hash.slice(1);if(CATS.some(c=>c.id===h)){show_cat(h);document.getElementById("categorias").scrollIntoView()}};
+window.addEventListener("hashchange",fromHash);
+show_cat(CATS.some(c=>c.id===location.hash.slice(1))?location.hash.slice(1):"graficos");
+for(const a of document.querySelectorAll('a[href="#graficos"],a[href="#ruas"],a[href="#vegetacao"],a[href="#extras"],a[href="#otimizacao"]'))a.addEventListener("click",e=>{e.preventDefault();const h=a.getAttribute("href").slice(1);show_cat(h,true);document.getElementById("categorias").scrollIntoView()});
+
+// planos de otimização
+const otm=P.find(p=>p.id==="otm");
+const planHTML=()=>otm.v.map((v,i)=>`<div class="plan${i?" best":""}">${i?'<span class="tg">Melhor custo-benefício</span>':""}<h3 style="color:#101820;margin:0">${esc(v.l)}</h3><s style="color:#4b5a68">${L("De","Was")} ${brl(v.de)}</s><b>${brl(v.por)} <small style="font:800 14px Sora,sans-serif;color:#13a05b;vertical-align:middle">-${pct(v)}%</small></b><p>${i?"Pague uma vez e use para sempre.":"Validade do painel: 30 dias."}</p><button class="btn ${i?"buy":"bb"}" type="button" data-oi="${i}"><svg><use href="#i-cart"/></svg>${L("Adquirir — adicionar ao carrinho","Buy — add to cart")}</button></div>`).join("");
+$("#plans").innerHTML=planHTML();
+$("#plans").addEventListener("click",e=>{const b=e.target.closest("[data-oi]");if(b)add("otm",+b.dataset.oi)});
+
+// carrinho
+let cart=[];try{cart=JSON.parse(localStorage.getItem("jotah-cart")||"[]").filter(x=>P.some(p=>p.id===x.p&&p.v[x.i]))}catch(e){}
+const save=()=>{try{localStorage.setItem("jotah-cart",JSON.stringify(cart))}catch(e){}};
+const lineName=x=>{const p=P.find(q=>q.id===x.p),v=p.v[x.i];return v.l.startsWith("Poste ")?L("Jotah Poste Temático "+v.l.slice(6),"Jotah Themed Lamp Post "+v.l.slice(6)):T(p.n)+(v.l?` (${T(v.l)})`:"")};
+function totals(){let de=0,por=0,n=0;cart.forEach(x=>{const v=P.find(p=>p.id===x.p).v[x.i];de+=v.de*x.q;por+=v.por*x.q;n+=x.q});return{de,por,n}}
+const hasGraphic=()=>cart.some(x=>P.find(p=>p.id===x.p).cat==="graficos");
+const hasOtm=()=>cart.some(x=>x.p==="otm");
+const hasCombo=()=>cart.some(x=>P.find(p=>p.id===x.p).combo);
+function add(id,i){const f=cart.find(x=>x.p===id&&x.i===i);f?f.q++:cart.push({p:id,i,q:1});save();render();toast(L(`${lineName({p:id,i})} adicionado ao carrinho`,`${lineName({p:id,i})} added to cart`));const b=$("#badge");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+function render(){
+ const t=totals();$("#badge").textContent=t.n||"";
+ const fab=$("#fab");fab.hidden=!t.n;$("#fabt").textContent=t.n?`${t.n} ${t.n>1?L("itens","items"):"item"} • ${brl(t.por)}`:"";
+ $("#items").innerHTML=cart.length?cart.map((x,k)=>{const p=P.find(q=>q.id===x.p),v=p.v[x.i];return `<div class="it">${p.d?`<img src="${src(p.d,imgsOf(p,x.i)[0],"s")}" alt="">`:`<img src="mark.png" alt="" style="object-fit:contain;background:var(--bg2)">`}<div><h4>${esc(lineName(x))}</h4><small>${v.de>v.por?`<s>${brl(v.de)}</s> `:""}${brl(v.por)} ${L("cada","each")}</small><div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button><b>${x.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar">+</button><button type="button" class="rm" data-k="${k}" data-d="x">Remover</button></div></div></div>`}).join(""):L(`<p class="empty">Seu carrinho está vazio.<br>Adicione um mod para começar.</p>`,`<p class="empty">Your cart is empty.<br>Add a mod to get started.</p>`);
+ $("#foot").innerHTML=cart.length?`${t.de>t.por?`<div class="row"><span>Valor original</span><s>${brl(t.de)}</s></div><div class="row e"><span>Você economiza</span><span>${brl(t.de-t.por)}</span></div>`:""}<div class="row t"><span>Total</span><span>${brl(t.por)}</span></div>${payBox(t)}${hasOtm()?L(`<p class="tip">Seu pedido tem otimização: abra o ticket na categoria <b>Otimização</b> no Discord.</p>`,`<p class="tip">Your order includes optimization: open your ticket in the <b>Optimization</b> category on Discord.</p>`):""}<button class="btn dc" type="button" id="checkout"><svg><use href="#i-discord"/></svg>Finalizar compra pelo Discord</button><button class="btn gh js-close" type="button">Continuar comprando</button>`:"";
+ tr($("#items"));tr($("#foot"));
+}
+const r2=n=>Math.round(n*100)/100;
+function payTotal(t){return LANG==="en"?r2(t.por*1.35):pay==="pp"?r2(t.por*1.1):t.por}
+function payBox(t){
+ if(LANG==="en")return `<div class="paybox"><b>Important — international payment</b><p style="margin:0">Payment is accepted <b>only via PayPal or Wise</b>, with a <b>35% surcharge</b> to cover exchange and transfer fees.</p><div class="row t" style="font-size:19px"><span>Total to pay (+35%)</span><span>${brl(payTotal(t))}</span></div></div>`;
+ return `<div class="paybox"><b>Importante — forma de pagamento</b><div class="opts" role="group" aria-label="Forma de pagamento">${[["pix","Pix"],["card","Cartão de crédito"],["pp","PayPal ou Wise"]].map(([k,n])=>`<button class="opt" type="button" data-pay="${k}" aria-pressed="${pay===k}">${n}</button>`).join("")}</div><ul><li>Pix: <b>${brl(t.por)}</b></li><li>PayPal ou Wise: <b>+10%</b> → <b>${brl(r2(t.por*1.1))}</b></li><li>Cartão de crédito: o valor final depende do número de parcelas. A gente informa no ticket.</li></ul>${pay==="card"?"":`<div class="row t" style="font-size:19px"><span>Total a pagar</span><span>${brl(payTotal(t))}</span></div>`}</div>`;
+}
+$("#foot").addEventListener("click",e=>{const b=e.target.closest("[data-pay]");if(b){pay=b.dataset.pay;render()}});
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=+b.dataset.k;if(b.dataset.d==="x")cart.splice(k,1);else{cart[k].q+=+b.dataset.d;if(cart[k].q<1)cart.splice(k,1)}save();render()});
+function message(){const t=totals();const Ls=cart.map(x=>{const v=P.find(p=>p.id===x.p).v[x.i];return `• ${lineName(x)}${x.q>1?` x${x.q}`:""} — ${brl(v.por*x.q)}${v.de>v.por?` (${L("de","was")} ${brl(v.de*x.q)})`:""}`});
+ if(LANG==="en")return `Hi! I would like to place this order from the Jotah Store website:\n\n${Ls.join("\n")}\n\n${t.de>t.por?`Original price: ${brl(t.de)}\nDiscount: -${brl(t.de-t.por)}\n`:""}TOTAL: ${brl(t.por)}\nPayment: PayPal or Wise (+35% exchange fees)\nTOTAL TO PAY: ${brl(payTotal(t))}`;
+ const pg=pay==="pp"?`Pagamento: PayPal ou Wise (+10%)\nTOTAL A PAGAR: ${brl(payTotal(t))}`:pay==="card"?`Pagamento: Cartão de crédito (valor das parcelas a combinar no ticket)`:`Pagamento: Pix\nTOTAL A PAGAR: ${brl(t.por)}`;
+ return `Olá! Quero fazer este pedido pelo site da Jotah Store:\n\n${Ls.join("\n")}\n\n${t.de>t.por?`Valor original: ${brl(t.de)}\nDesconto: -${brl(t.de-t.por)}\n`:""}TOTAL: ${brl(t.por)}\n${pg}`}
+const drawer=$("#drawer"),scrim=$("#scrim"),modal=$("#modal");
+const openCart=()=>{drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");drawer.querySelector(".x").focus()};
+const closeAll=()=>{drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");modal.classList.remove("on")};
+document.addEventListener("click",e=>{if(e.target.closest(".js-open"))openCart();if(e.target.closest(".js-close"))closeAll();if(e.target.closest(".js-mclose")){modal.classList.remove("on")}if(e.target.id==="checkout"||e.target.closest("#checkout")){$("#msg").textContent=message();$("#step2").innerHTML=hasOtm()?L("Abra um ticket na categoria <b>Otimização</b>.","Open a ticket in the <b>Optimization</b> category."):L("Abra um ticket no canal de compras.","Open a ticket in the purchases channel.");$("#okmsg").textContent="";closeAll();scrim.classList.remove("on");modal.classList.add("on");$("#go").focus()}});
+scrim.addEventListener("click",closeAll);
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e2){return false}}}
+$("#go").addEventListener("click",()=>{copy(message()).then(ok=>$("#okmsg").textContent=ok?L("Pedido copiado! Agora é só colar no ticket.","Order copied! Now just paste it in the ticket."):L("Não deu para copiar sozinho: selecione o texto acima e copie.","Couldn't copy automatically: select the text above and copy it."))});
+$("#onlycopy").addEventListener("click",()=>{copy(message()).then(ok=>$("#okmsg").textContent=ok?L("Pedido copiado!","Order copied!"):L("Selecione o texto acima e copie.","Select the text above and copy it."))});
+for(const a of document.querySelectorAll(".js-dc")){a.href=DISCORD_URL;a.target="_blank";a.rel="noopener"}
+
+// lightbox
+const lb=$("#lb"),lbimg=$("#lbimg");let lp=null,li=0,lv=0;
+function openLb(id,i){lp=P.find(p=>p.id===id);lv=sel[id];li=i;drawLb();lb.classList.add("on");$("#lbx").focus()}
+function openLbN(i){lp={id:"natal",n:"Jotah Gráfico Natalino",d:ND,v:[{}]};lv=0;li=i;drawLb();lb.classList.add("on");$("#lbx").focus()}
+function drawLb(){const im=imgsOf(lp,lv);li=(li+im.length)%im.length;lbimg.src=src(lp.d,im[li],"l");lbimg.alt=`${lp.n} — foto ${li+1}`;$("#lbc").textContent=`${T(lp.n)} • ${li+1}/${im.length}`}
+$("#lbp").addEventListener("click",()=>{li--;drawLb()});$("#lbn").addEventListener("click",()=>{li++;drawLb()});
+$("#lbx").addEventListener("click",()=>lb.classList.remove("on"));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(lb.classList.contains("on")){if(e.key==="ArrowLeft"){li--;drawLb()}if(e.key==="ArrowRight"){li++;drawLb()}if(e.key==="Escape")lb.classList.remove("on");return}if(e.key==="Escape")closeAll()});
+let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){li+=d<0?1:-1;drawLb()}});
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
+function setLang(l){LANG=l;try{localStorage.setItem("jotah-lang",l)}catch(e){}
+ document.documentElement.lang=l==="en"?"en":"pt-BR";document.title=L("Jotah Graphics — Mods gráficos FiveM","Jotah Graphics — FiveM graphics mods");
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ $("#maxoff").textContent=`até ${maxOff}% OFF`;
+ const cur=(tabs.querySelector('[aria-selected="true"]')||{}).dataset;show_cat(cur?cur.id:"graficos");
+ $("#plans").innerHTML=planHTML();tr($("#plans"));
+ goShow(si);render();tr(document.body);
+ if(modal.classList.contains("on"))$("#msg").textContent=message();
+}
+
+// ===== Natal: vitrine do gráfico natalino =====
+{const im=IMGS[ND]||[];const box=$("#xphoto");
+ if(im.length){box.innerHTML=`<span class="ribbon">Natal 2026</span><div class="gal" style="height:100%"><div class="track" data-id="natal">${im.map((f,i)=>`<img src="${src(ND,f,"l")}" alt="Jotah Gráfico Natalino — foto ${i+1}" data-i="${i}">`).join("")}</div>${im.length>1?`<button class="ic p" type="button" aria-label="Foto anterior">‹</button><button class="ic n" type="button" aria-label="Próxima foto">›</button>`:""}<span class="cnt">1/${im.length}</span></div>`;
+  const tr0=box.querySelector(".track");
+  box.addEventListener("click",e=>{const nb=e.target.closest(".ic");if(nb){const w=tr0.clientWidth,n=im.length;let k=Math.round(tr0.scrollLeft/w)+(nb.classList.contains("n")?1:-1);tr0.scrollTo({left:((k+n)%n)*w,behavior:"smooth"});return}const i=e.target.closest(".track img");if(i)openLbN(+i.dataset.i)});
+  tr0.addEventListener("scroll",()=>{box.querySelector(".cnt").textContent=`${Math.round(tr0.scrollLeft/tr0.clientWidth)+1}/${im.length}`});
+ }else box.innerHTML=`<span class="ribbon">Natal 2026</span><div class="xph"><svg><use href="#i-tree"/></svg><b>Fotos em breve</b><span>As fotos do gráfico natalino chegam aqui.</span></div>`;
+ }
+// ===== efeitos de Natal =====
+{const lights=$("#lights");const C=["#d7263d","#f5c542","#1f9a55","#4fb3ff"];
+ lights.innerHTML=Array.from({length:28},(_,i)=>`<i style="--c:${C[i%4]};--d:${(i%4)*.4}s"></i>`).join("");
+ const cv=$("#snow"),cx=cv.getContext("2d");let W,H,F=[];
+ const size=()=>{const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);const n=Math.round(Math.min(140,W*H/10000));F=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*3,s:.5+Math.random()*1.2,w:Math.random()*6.28}))};
+ size();addEventListener("resize",size);
+ const tick=()=>{cx.clearRect(0,0,W,H);cx.beginPath();
+  for(const f of F){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.5;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,6.283)}
+  cx.fillStyle="#fff";cx.strokeStyle="rgba(70,130,190,.55)";cx.lineWidth=1;cx.fill();cx.stroke();requestAnimationFrame(tick)};tick();
+ const tr2=$("#trail");let last=0,n=0;const K=["santa"];
+ const spawn=(x,y)=>{const now=performance.now();if(now-last<60||tr2.childElementCount>16)return;last=now;
+  tr2.insertAdjacentHTML("beforeend",`<svg style="left:${x}px;top:${y}px;--dx:${(Math.random()*36-18).toFixed(0)}px;--r:${(Math.random()*60-30).toFixed(0)}deg"><use href="#i-${K[n++%K.length]}"/></svg>`);
+  const el=tr2.lastElementChild;setTimeout(()=>el.remove(),700)};
+ document.addEventListener("pointermove",e=>spawn(e.clientX,e.clientY),{passive:true});
+ document.addEventListener("mousemove",e=>spawn(e.clientX,e.clientY),{passive:true});
+ document.addEventListener("touchmove",e=>{const t=e.touches[0];if(t)spawn(t.clientX,t.clientY)},{passive:true});
+}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b&&b.dataset.l!==LANG)setLang(b.dataset.l)});
+setLang(LANG);
+}
+</script>
+</body>
+</html>
