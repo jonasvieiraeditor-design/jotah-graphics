@@ -238,6 +238,9 @@ footer nav a{color:#c3dcef}
 .xprice b{font:800 clamp(42px,5vw,56px)/1 Sora,sans-serif;color:#fff}
 .xprice .soon{font-size:clamp(32px,4vw,44px);color:var(--gold)}
 .xnote{color:#ffd9de;margin:-6px 0 18px}
+.soonph{display:grid;place-items:center;align-content:center;gap:10px;color:#fff;background:radial-gradient(circle at 50% 30%,#1d4f7c,#0b1d31)}
+.soonph svg{width:64px;height:76px}.soonph b{font:800 18px Sora,sans-serif}
+.price .soonv{font-size:24px;color:var(--sky)}
 .xprice em{font-style:normal;background:var(--gold);color:#5e0a18;font:800 16px Sora,sans-serif;padding:6px 12px;border-radius:10px}
 .red{background:#fff;color:var(--xred);box-shadow:0 10px 24px -10px #000a;width:100%}
 @media(max-width:900px){.xgrid{grid-template-columns:minmax(0,1fr)}}
@@ -279,8 +282,7 @@ footer nav a{color:#c3dcef}
    <p class="xlead">O gráfico completo para deixar sua cidade no clima de Natal.</p>
    <ul class="xb"><li>Altera a vegetação completa da cidade</li><li>Postes decorados de Natal</li><li>Vários props natalinos espalhados pela cidade</li><li>O clima mais natalino possível</li><li>Mod otimizado para FiveM</li></ul>
    <div class="xprice"><b class="soon">Valores em breve</b></div>
-   <p class="xnote">O mod está em desenvolvimento. Entre no Discord para ser avisado do lançamento.</p>
-   <a class="btn red js-dc" href="#"><svg><use href="#i-discord"/></svg>Quero ser avisado no Discord</a>
+   <p class="xnote">O mod está em desenvolvimento.</p>
   </div>
  </div>
 </section>
@@ -416,10 +418,11 @@ const DISCORD_URL = "https://discord.gg/jotahstore";
 
 const IMGS = {"graficos/jotah-graphics-v1": ["02", "09", "01", "03", "04", "05", "06", "07", "08", "10"], "graficos/jotah-graphics-v2": ["01", "04", "02", "08", "09"], "graficos/jotah-pvp-v1": ["02", "01", "03", "04", "05", "06", "07"], "graficos/jotah-realista-v1": ["06", "07", "01", "02", "03", "04", "05"], "graficos/jotah-realista-v2": ["08", "02", "01", "03", "04", "05", "06", "07"], "ruas/roads-v1": ["02", "01", "03"], "ruas/roads-v2": ["03", "07", "01", "02", "04", "05", "06"], "ruas/roads-sp": ["09", "05", "01", "02", "03", "04", "06", "07", "08"], "vegetacao/vegetacao-realista": ["02", "01", "03", "04", "05", "06", "07"], "vegetacao/vegetacao-v2": ["03", "02", "04", "05", "06", "07", "08"], "vegetacao/vegetacao-v1": ["02", "01", "03", "04", "05", "06", "07", "08", "09"], "vegetacao/vegetacao-neon": ["01", "02", "03", "04", "05", "06", "07", "08", "09"], "extras/poste-v1": ["01", "02", "03", "04", "05", "06", "07"], "extras/poste-tematico": ["08", "01", "02", "03", "04", "05", "06", "07", "09"], "extras/torre-eiffel": ["05", "01", "03", "04"], "extras/particulas-tematicas": ["01", "04", "05", "06", "08"], "extras/arco-iris": ["04", "07", "01", "02", "03", "05", "06"]};
 const EN = {
+"Jotah Realista Advanced":"Jotah Realistic Advanced",
 "PROMOÇÃO DE NATAL — SITE TODO EM PROMOÇÃO":"CHRISTMAS SALE — WHOLE STORE ON SALE","Lançamento de Natal":"Christmas release","Mod Gráfico Natalino":"Christmas Graphics Mod",
 "O gráfico completo para deixar sua cidade no clima de Natal.":"The complete graphics mod to bring Christmas to your city.",
 "Altera a vegetação completa da cidade":"Changes the vegetation across the whole city","Postes decorados de Natal":"Christmas-decorated lamp posts","Vários props natalinos espalhados pela cidade":"Lots of Christmas props spread around the city",
-"O clima mais natalino possível":"The most Christmassy vibe possible","Valores em breve":"Prices coming soon","O mod está em desenvolvimento. Entre no Discord para ser avisado do lançamento.":"The mod is still in development. Join our Discord to get notified at launch.","Quero ser avisado no Discord":"Notify me on Discord","Natal 2026":"Christmas 2026","Jotah Gráfico Natalino":"Jotah Christmas Graphics",
+"O clima mais natalino possível":"The most Christmassy vibe possible","Valores em breve":"Prices coming soon","O mod está em desenvolvimento.":"The mod is still in development.","Quero ser avisado no Discord":"Notify me on Discord","Natal 2026":"Christmas 2026","Jotah Gráfico Natalino":"Jotah Christmas Graphics",
 "Fotos em breve":"Photos coming soon","As fotos do gráfico natalino chegam aqui.":"Photos of the Christmas graphics mod are coming here.",
 // textos fixos
 "SITE TODO EM PROMOÇÃO":"WHOLE STORE ON SALE","até 73% OFF":"up to 73% OFF",
@@ -532,6 +535,7 @@ const P = [
  {id:"gv1",cat:"graficos",n:"Jotah Graphics V1",uso:"Fotos e vídeos",usoT:"Mod feito para <b>tirar fotos no FiveM e gravar vídeos de personagem</b>.",usoE:"Made for <b>taking photos in FiveM and recording character videos</b>.",d:"graficos/jotah-graphics-v1",v:[{l:"",de:120,por:90}],b:["Cores e iluminação remodeladas","Visual de cidade mais vivo","Mod otimizado para FiveM"]},
  {id:"gv2",cat:"graficos",n:"Jotah Graphics V2",uso:"Fotos e vídeos",usoT:"Mod feito para <b>tirar fotos no FiveM e gravar vídeos de personagem</b>.",usoE:"Made for <b>taking photos in FiveM and recording character videos</b>.",d:"graficos/jotah-graphics-v2",v:[{l:"",de:130,por:100}],b:["Evolução do V1 com mais profundidade","Cores e sombras calibradas","Mod otimizado para FiveM"]},
  {id:"rv1",cat:"graficos",n:"Jotah Realista V1",uso:"RP, lives e conteúdo",usoT:"Mod voltado para <b>RP, lives e gravação de conteúdo</b>.",usoE:"Built for <b>RP, live streams and content recording</b>.",d:"graficos/jotah-realista-v1",v:[{l:"",de:90,por:60}],b:["Visual realista de cinema","Reflexos de chuva marcantes","Mod otimizado para FiveM"]},
+ {id:"rva",cat:"graficos",n:"Jotah Realista Advanced",soon:1,v:[{l:"",de:0,por:0}],b:[]},
  {id:"pvp",cat:"graficos",n:"Jotah PVP V1",d:"graficos/jotah-pvp-v1",v:[{l:"",de:90,por:70}],b:["Visual limpo e claro para PvP","Mais visibilidade nas trocas","Leve no FPS"]},
  {id:"road1",cat:"ruas",n:"Jotah Roads V1",d:"ruas/roads-v1",combo:1,v:[{l:"",de:100,por:70}],b:["Asfalto modificado","Calçadas remodeladas","Toda a cidade modificada","Escritas brasileiras no asfalto","Visual urbano renovado","Mod otimizado"]},
  {id:"road2",cat:"ruas",n:"Jotah Roads V2",d:"ruas/roads-v2",combo:1,v:[{l:"",de:110,por:80}],b:["Asfalto modificado","Calçadas remodeladas","Toda a cidade modificada","Asfalto e placas brasileiras","Placas e sinalizações em neon","Visual urbano exclusivo","Mod otimizado"]},
@@ -574,6 +578,7 @@ goShow(0);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)st=setInterv
 const tabs=$("#tabs"),grid=$("#grid");
 tabs.innerHTML=CATS.map(c=>`<button class="tab" role="tab" id="tab-${c.id}" data-id="${c.id}" aria-selected="false">${esc(c.nome)} <small>${P.filter(p=>p.cat===c.id).length}</small></button>`).join("");
 function card(p){
+ if(p.soon)return `<article class="card soon" id="card-${p.id}"><div class="gal soonph"><svg aria-hidden="true"><use href="#i-tree"/></svg><b>${L("Fotos em breve","Photos coming soon")}</b></div><div class="body"><h3>${esc(T(p.n))}</h3><p class="usot">${L("<b>Gráfico em desenvolvimento.</b>","<b>Graphics mod in development.</b>")}</p><div class="price"><b class="soonv">${L("Valores em breve","Prices coming soon")}</b></div></div></article>`;
  const v=p.v[sel[p.id]],im=imgsOf(p),off=pct(v);
  const gal=im.length?`<div class="gal">${off?`<span class="off">-${off}%</span>`:""}<div class="track" data-id="${p.id}">${im.map((f,i)=>`<img src="${src(p.d,f,"s")}" alt="${esc(p.n)} — foto ${i+1}" loading="lazy" data-i="${i}" width="800" height="450">`).join("")}</div>${im.length>1?`<button class="ic p" type="button" aria-label="Foto anterior">‹</button><button class="ic n" type="button" aria-label="Próxima foto">›</button>`:""}<span class="cnt">1/${im.length}</span><span class="zoom">Toque para ampliar</span></div>`:"";
  const opts=p.v.length>1?`<div class="opts" role="group" aria-label="Opções">${p.v.map((o,i)=>`<button class="opt" type="button" data-p="${p.id}" data-i="${i}" aria-pressed="${i===sel[p.id]}">${esc(o.l)}</button>`).join("")}</div>`:"";
